@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {plan} from './belief.mjs';
+const tile=(id,type,blockers=[])=>({id,type,blockers});
+const w=(tiles,weight=1)=>({tiles,weight});
+let r=plan([w([tile('a','new'),tile('b','new'),tile('c','new')])],{}, {depth:3});
+assert.equal(r.ranked[0].value,1);
+r=plan([w([tile('a','x'),tile('b','y')])],{x:2,a:1,b:1,c:1,d:1},{depth:2});
+assert.equal(r.ranked[0].id,'a');assert.equal(r.ranked.find(x=>x.id==='b').immediateFailure,true);
+const worlds=[w([tile('a','x'),tile('b','y',['a']),tile('c','y',['a'])]),w([tile('a','x'),tile('b','z',['a']),tile('c','z',['a'])])];
+assert.throws(()=>plan([worlds[0],w([tile('a','z')])]));
+r=plan([w([tile('a','x'),tile('b','x',['a']),tile('c','x',['b'])])],{}, {depth:2});
+assert.equal(r.ranked[0].value,0);assert.ok(r.cutoffs>0);
+console.log('4 belief tests passed');
