@@ -1,0 +1,1 @@
+Finite belief-tree prototype added. Tests authored, execution pending. Hypothesis generator, calibrated weights, screenshot recognition and UI pending. Horizon metric is not a calibrated game win probability.
